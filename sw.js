@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ethio-smart-store-v4'; // ቨርዥኑን ወደ v4 ከፍ አድርገነዋል
+const CACHE_NAME = 'ethio-smart-store-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -23,14 +23,12 @@ self.addEventListener('activate', (e) => {
   return self.clients.claim();
 });
 
-// ኢንተርኔት ሲኖር አዲሱን ፋይል አምጥቶ Cache ውስጥ የሚያድስ (Dynamic Cache Update)
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
   e.respondWith(
     fetch(e.request)
       .then((networkResponse) => {
-        // አዲሱን ትክክለኛ ፋይል ወደ Cache ውስጥ ማስቀመጥ
         const responseClone = networkResponse.clone();
         caches.open(CACHE_NAME).then((cache) => {
           cache.put(e.request, responseClone);
@@ -38,7 +36,6 @@ self.addEventListener('fetch', (e) => {
         return networkResponse;
       })
       .catch(() => {
-        // ኢንተርኔት ከሌለ ከታደሰው Cache ውስጥ ማምጣት
         return caches.match(e.request);
       })
   );
