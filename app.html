@@ -19,6 +19,7 @@ input,select{width:100%;padding:9px;margin:4px 0 8px;border:1px solid #ccc;borde
 .bsm{background:#0275d8;color:#fff;border:0;padding:4px 7px;border-radius:4px;font-size:11px;cursor:pointer}
 .gsm{background:#28a745;color:#fff;border:0;padding:4px 6px;border-radius:4px;font-size:11px;cursor:pointer}
 .dsm{background:#dc3545;color:#fff;border:0;padding:4px 6px;border-radius:4px;font-size:11px;cursor:pointer}
+.ex-btn{background:#217346;color:#fff;border:0;padding:6px 10px;border-radius:4px;font-size:12px;font-weight:bold;cursor:pointer;margin-bottom:8px;width:100%}
 .tax-btn{background:#17a2b8;color:#fff;border:0;padding:8px;border-radius:5px;font-weight:bold;width:100%;margin-bottom:10px;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{border:1px solid #ddd;padding:6px;text-align:left}
@@ -73,7 +74,10 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
       <input id="cu" placeholder="የደንበኛ ስም">
       <button type="button" class="btn" onclick="addB()">መዝግብ (Save)</button>
     </div>
-    <div class="card"><table><thead><tr><th>እቃ / ደንበኛ</th><th>ዋጋ</th><th>ሁኔታ</th><th class="nop">ተግባር</th></tr></thead><tbody id="lb"></tbody></table></div>
+    <div class="card">
+      <button type="button" class="ex-btn nop" onclick="expB()">📥 የሽያጭ እና ዱቤ ዝርዝር በExcel አውርድ</button>
+      <table><thead><tr><th>እቃ / ደንበኛ</th><th>ዋጋ</th><th>ሁኔታ</th><th class="nop">ተግባር</th></tr></thead><tbody id="lb"></tbody></table>
+    </div>
   </div>
 
   <div id="sg" class="hide">
@@ -95,7 +99,10 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
       <input id="gp" placeholder="ባለሙያ / ተረካቢ">
       <button type="button" class="btn" onclick="addG()">ሰነዱን አዘጋጅ</button>
     </div>
-    <div class="card"><table><thead><tr><th>ሰነድ</th><th>መስሪያ ቤት</th><th>ዝርዝር</th><th>መጠን</th><th class="nop">ተግባር</th></tr></thead><tbody id="lg"></tbody></table></div>
+    <div class="card">
+      <button type="button" class="ex-btn nop" onclick="expG()">📥 የመንግስት ሰነዶችን በExcel አውርድ</button>
+      <table><thead><tr><th>ሰነድ</th><th>መስሪያ ቤት</th><th>ዝርዝር</th><th>መጠን</th><th class="nop">ተግባር</th></tr></thead><tbody id="lg"></tbody></table>
+    </div>
   </div>
 </div>
 
@@ -127,6 +134,7 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
     <button type="button" class="btn" style="background:#6c757d;margin-top:5px" onclick="document.getElementById('pay').style.display='none'">ተመለስ</button>
   </div>
 </div>
+
 <script>
 const C=['ESS2026','ETHIO99','SMART77'];
 let bd=JSON.parse(localStorage.getItem('eb')||'[]'),gd=JSON.parse(localStorage.getItem('eg')||'[]'),cnt=parseInt(localStorage.getItem('ec')||'0'),pro=localStorage.getItem('ep')==='1';
@@ -161,82 +169,3 @@ function unl(){let c=document.getElementById('ac').value.trim().toUpperCase();if
 function sw(t){document.getElementById('sb').classList.toggle('hide',t!=='b');document.getElementById('sg').classList.toggle('hide',t!=='g');document.getElementById('t1').classList.toggle('act',t==='b');document.getElementById('t2').classList.toggle('act',t==='g');}
 
 function addB(){
-  if(!chk())return;
-  let sh=document.getElementById('sh').value.trim()||'ኢትዮ-ስማርት ስቶር',it=document.getElementById('it').value.trim(),pr=parseFloat(document.getElementById('pr').value),pt=document.getElementById('pt').value,cu=document.getElementById('cu').value.trim()||'ደንበኛ';
-  if(!it||isNaN(pr)||pr<=0){alert('እቃ እና ዋጋ ያስገቡ');return;}
-  let paid=(pt==='cash')?pr:0;
-  bd.unshift({id:Date.now(),d:ethD(),sh,it,pr,paid,pt,cu});localStorage.setItem('eb',JSON.stringify(bd));
-  cnt++;localStorage.setItem('ec',cnt);upB();
-  document.getElementById('it').value='';document.getElementById('pr').value='';document.getElementById('cu').value='';renB();
-}
-
-function payC(id){
-  let i=bd.findIndex(x=>x.id===id);if(i<0)return;
-  let r=bd[i],paidSoFar=r.paid||0,rem=r.pr-paidSoFar;
-  let inp=prompt(`ደንበኛ: ${r.cu}\nጠቅላላ ዋጋ: ${r.pr} ብር\nቀሪ ዱቤ: ${rem} ብር\n\nአሁን የተከፈለውን ብር ያስገቡ:`,rem);
-  if(inp===null)return;
-  let amt=parseFloat(inp);
-  if(isNaN(amt)||amt<=0||amt>rem){alert('ትክክለኛ የብር መጠን ያስገቡ (ከ '+rem+' ብር መብለጥ የለበትም)');return;}
-  r.paid=paidSoFar+amt;
-  if(r.paid>=r.pr){r.pt='cash';alert('ዱቤው ሙሉ በሙሉ ተከፍሎ ተዘግቷል!');}
-  else{alert(amt+' ብር ተቀንሷል። ቀሪ ዱቤ: '+(r.pr-r.paid)+' ብር');}
-  localStorage.setItem('eb',JSON.stringify(bd));renB();
-}
-
-function delB(id){
-  if(confirm('ይህን መዝገብ ማጥፋት ይፈልጋሉ?')){
-    bd=bd.filter(x=>x.id!==id);localStorage.setItem('eb',JSON.stringify(bd));renB();
-  }
-}
-
-function renB(){
-  let tb=document.getElementById('lb');tb.innerHTML='';let c=0,d=0;
-  bd.forEach(r=>{
-    let paid=(r.pt==='cash')?r.pr:(r.paid||0);
-    let rem=r.pr-paid;
-    c+=paid; d+=rem;
-    let st=(rem<=0)?'<b style="color:green">ተከፍሏል</b>':`<b style="color:red">ቀሪ: ${rem}</b> <button class="gsm nop" onclick="payC(${r.id})">ቀንስ</button>`;
-    tb.innerHTML+=`<tr><td><b>${r.it}</b><br><small style="color:#555">${r.cu}</small></td><td>${r.pr}</td><td>${st}</td><td class="nop"><button class="bsm" onclick="prB(${r.id})">ደረሰኝ</button> <button class="dsm" onclick="delB(${r.id})">🗑️</button></td></tr>`;
-  });
-  document.getElementById('sc').textContent=c+' ብር';document.getElementById('sd').textContent=d+' ብር';
-}
-
-function prB(id){
-  let r=bd.find(x=>x.id===id);if(!r)return;
-  let paid=(r.pt==='cash')?r.pr:(r.paid||0);
-  let rem=r.pr-paid;
-  document.getElementById('rt').textContent=r.sh;document.getElementById('rd').textContent='ቀን: '+r.d;
-  document.getElementById('rb').innerHTML=`<b>ደንበኛ:</b> ${r.cu}<br><b>እቃ:</b> ${r.it}<br><b>ጠቅላላ ዋጋ:</b> ${r.pr} ብር<br><b>የተከፈለ:</b> ${paid} ብር<br><b>ቀሪ ዱቤ:</b> ${rem} ብር`;
-  document.getElementById('mod').style.display='flex';
-}
-
-function addG(){
-  if(!chk())return;
-  let dt=document.getElementById('dt').value,of=document.getElementById('of').value.trim(),dn=document.getElementById('dn').value.trim()||'001',gd2=document.getElementById('gd').value.trim(),gq=document.getElementById('gq').value.trim(),gp=document.getElementById('gp').value.trim();
-  if(!of||!gd2||!gq){alert('መስሪያ ቤት፣ ዝርዝር እና መጠን ያስገቡ');return;}
-  gd.unshift({id:Date.now(),d:ethD(),dt,of,dn,gd:gd2,gq,gp});localStorage.setItem('eg',JSON.stringify(gd));
-  cnt++;localStorage.setItem('ec',cnt);upB();
-  document.getElementById('dn').value='';document.getElementById('gd').value='';document.getElementById('gq').value='';document.getElementById('gp').value='';renG();
-}
-
-function delG(id){
-  if(confirm('ይህን ሰነድ ማጥፋት ይፈልጋሉ?')){
-    gd=gd.filter(x=>x.id!==id);localStorage.setItem('eg',JSON.stringify(gd));renG();
-  }
-}
-
-function renG(){
-  let tb=document.getElementById('lg');tb.innerHTML='';
-  gd.forEach(r=>{tb.innerHTML+=`<tr><td><b>${r.dt}</b></td><td>${r.of}</td><td>${r.gd}</td><td>${r.gq}</td><td class="nop"><button class="bsm" onclick="prG(${r.id})">አትም</button> <button class="dsm" onclick="delG(${r.id})">🗑️</button></td></tr>`;});
-}
-
-function prG(id){
-  let r=gd.find(x=>x.id===id);if(!r)return;
-  document.getElementById('rt').textContent=r.of;document.getElementById('rd').textContent=r.dt+' | ቁጥር: '+r.dn+' | ቀን: '+r.d;
-  document.getElementById('rb').innerHTML=`<b>ዝርዝር:</b> ${r.gd}<br><b>መጠን:</b> ${r.gq}<br><b>ተረካቢ:</b> ${r.gp||'_______'}`;
-  document.getElementById('mod').style.display='flex';
-}
-upB();renB();renG();
-</script>
-</body>
-</html>
