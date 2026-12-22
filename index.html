@@ -9,79 +9,15 @@
   <link rel="icon" type="image/png" href="./play_store_512.png">
   <link rel="apple-touch-icon" href="./play_store_512.png">
   <style>
-    body {
-      font-family: sans-serif;
-      margin: 0;
-      background: #f0f2f5;
-      color: #333;
-      text-align: center;
-    }
-    .header {
-      background: #006633;
-      color: #fff;
-      padding: 30px 15px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-    }
-    .logo {
-      width: 90px;
-      height: 90px;
-      border-radius: 20px;
-      background: #fff;
-      padding: 5px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-    .container {
-      max-width: 500px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      margin-bottom: 15px;
-    }
-    .btn-open {
-      display: block;
-      background: #006633;
-      color: #fff;
-      text-decoration: none;
-      padding: 15px;
-      border-radius: 8px;
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-    .btn-install {
-      display: block;
-      width: 100%;
-      background: #f0ad4e;
-      color: #000;
-      border: none;
-      padding: 15px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
-    }
-    .guide {
-      background: #e6f4ea;
-      border: 1px solid #b7dfbf;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      text-align: left;
-      line-height: 1.6;
-      margin-top: 15px;
-    }
-    .features {
-      text-align: left;
-      font-size: 14px;
-      line-height: 1.8;
-    }
+    body { font-family: sans-serif; margin: 0; background: #f0f2f5; color: #333; text-align: center; }
+    .header { background: #006633; color: #fff; padding: 30px 15px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .logo { width: 90px; height: 90px; border-radius: 20px; background: #fff; padding: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .container { max-width: 500px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 15px; }
+    .btn-open { display: block; background: #006633; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-size: 18px; font-weight: bold; margin-bottom: 12px; }
+    .btn-install { display: block; width: 100%; background: #f0ad4e; color: #000; border: none; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.15); }
+    .guide { background: #e6f4ea; border: 1px solid #b7dfbf; padding: 12px; border-radius: 8px; font-size: 13px; text-align: left; line-height: 1.6; margin-top: 15px; }
+    .features { text-align: left; font-size: 14px; line-height: 1.8; }
   </style>
 </head>
 <body>
@@ -95,11 +31,8 @@
   <div class="container">
     <div class="card">
       <a href="./app.html" class="btn-open">ወደ ስራ መተግበሪያ ግባ (Open App)</a>
-      
-      <!-- ሁልጊዜ የሚታይ የመጫኛ ቁልፍ -->
       <button type="button" id="installBtn" class="btn-install">📲 አፑን ስልክዎ ላይ ይጫኑ (Install App)</button>
 
-      <!-- መመሪያ -->
       <div id="manualGuide" class="guide">
         <b>📲 አፑን በስልክዎ ላይ ለመጫን፦</b><br>
         1. ከላይ የሚገኘውን <b>"አፑን ስልክዎ ላይ ይጫኑ"</b> የሚለውን ቢጫ ቁልፍ ይጫኑ።<br>
@@ -110,9 +43,11 @@
 
     <div class="card features">
       <h3 style="margin-top: 0; color: #006633;">የመተግበሪያው ዋና ጥቅሞች፦</h3>
-      ✅ የጥሬ ሽያጭ እና የዱቤ (Credit) መመዝገቢያ<br>
+      ✅ የጥሬ ሽያጭ እና <b>የዱቤ ግማሽ ክፍያ ማቀናነሻ</b><br>
+      ✅ <b>የግብር ማስያ (VAT 15%, TOT, Withholding)</b><br>
+      ✅ ሙሉ በሙሉ <b>በኢትዮጵያ ቀን አቆጣጠር</b> የሚሰራ<br>
       ✅ የመንግስት መሂ (1-12) እና ሞዴል (19-22) ሰነዶች<br>
-      ✅ ደረሰኞችን በቀጥታ ማተም (Print / PDF)<br>
+      ✅ ሪፖርቶችን በ<b>Excel (CSV)</b> ማውረድ እና ማተም<br>
       ✅ ያለ ኢንተርኔት (Offline) ሙሉ በሙሉ ይሰራል
     </div>
   </div>
