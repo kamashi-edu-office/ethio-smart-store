@@ -16,8 +16,9 @@ body{font-family:sans-serif;margin:0;background:#f0f2f5}
 .hide{display:none!important}
 input,select{width:100%;padding:9px;margin:4px 0 8px;border:1px solid #ccc;border-radius:5px;box-sizing:border-box}
 .btn{background:#006633;color:#fff;border:0;padding:11px;border-radius:5px;font-weight:bold;width:100%;cursor:pointer}
-.bsm{background:#0275d8;color:#fff;border:0;padding:4px 7px;border-radius:4px;font-size:12px;cursor:pointer}
+.bsm{background:#0275d8;color:#fff;border:0;padding:4px 7px;border-radius:4px;font-size:11px;cursor:pointer}
 .gsm{background:#28a745;color:#fff;border:0;padding:4px 6px;border-radius:4px;font-size:11px;cursor:pointer}
+.dsm{background:#dc3545;color:#fff;border:0;padding:4px 6px;border-radius:4px;font-size:11px;cursor:pointer}
 .tax-btn{background:#17a2b8;color:#fff;border:0;padding:8px;border-radius:5px;font-weight:bold;width:100%;margin-bottom:10px;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{border:1px solid #ddd;padding:6px;text-align:left}
@@ -42,7 +43,6 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
 </div>
 
 <div class="box">
-  <!-- የግብር ማስያ መክፈቻ (በሁለቱም ገጽ የሚታይ) -->
   <button type="button" class="tax-btn nop" onclick="toggleTax()">🧮 የግብር ማስያ (VAT / TOT / Withholding) ክፈት / ዝጋ</button>
   <div id="taxBox" class="card hide nop" style="border:2px solid #17a2b8;background:#f8f9fa">
     <h4 style="margin:0 0 8px;color:#17a2b8">🧮 የግብር ማስያ (Tax Calculator)</h4>
@@ -60,7 +60,6 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
     </div>
   </div>
 
-  <!-- የንግድ ስራ ክፍል -->
   <div id="sb">
     <div class="sum nop">
       <div class="st"><b id="sc">0 ብር</b><br><small>ጥሬ ሽያጭ</small></div>
@@ -74,10 +73,9 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
       <input id="cu" placeholder="የደንበኛ ስም">
       <button type="button" class="btn" onclick="addB()">መዝግብ (Save)</button>
     </div>
-    <div class="card"><table><thead><tr><th>እቃ / ደንበኛ</th><th>ዋጋ</th><th>ሁኔታ</th><th class="nop">ደረሰኝ</th></tr></thead><tbody id="lb"></tbody></table></div>
+    <div class="card"><table><thead><tr><th>እቃ / ደንበኛ</th><th>ዋጋ</th><th>ሁኔታ</th><th class="nop">ተግባር</th></tr></thead><tbody id="lb"></tbody></table></div>
   </div>
 
-  <!-- የመንግስት መሂ እና ሞዴል ክፍል -->
   <div id="sg" class="hide">
     <div class="card nop">
       <select id="dt">
@@ -97,11 +95,10 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
       <input id="gp" placeholder="ባለሙያ / ተረካቢ">
       <button type="button" class="btn" onclick="addG()">ሰነዱን አዘጋጅ</button>
     </div>
-    <div class="card"><table><thead><tr><th>ሰነድ</th><th>መስሪያ ቤት</th><th>ዝርዝር</th><th>መጠን</th><th class="nop">አትም</th></tr></thead><tbody id="lg"></tbody></table></div>
+    <div class="card"><table><thead><tr><th>ሰነድ</th><th>መስሪያ ቤት</th><th>ዝርዝር</th><th>መጠን</th><th class="nop">ተግባር</th></tr></thead><tbody id="lg"></tbody></table></div>
   </div>
 </div>
 
-<!-- የህትመት መስኮት -->
 <div id="mod" class="pop">
   <div class="pap">
     <h3 id="rt" style="text-align:center;margin:0;border-bottom:1px dashed #000"></h3>
@@ -115,7 +112,6 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
   </div>
 </div>
 
-<!-- የክፍያ መስኮት -->
 <div id="pay" class="pop">
   <div class="pap" style="text-align:center">
     <h3 style="color:#d9534f;margin:0 0 8px">🔒 5 ነጻ ሙከራዎ አልቋል!</h3>
@@ -136,7 +132,6 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
 const C=['ESS2026','ETHIO99','SMART77'];
 let bd=JSON.parse(localStorage.getItem('eb')||'[]'),gd=JSON.parse(localStorage.getItem('eg')||'[]'),cnt=parseInt(localStorage.getItem('ec')||'0'),pro=localStorage.getItem('ep')==='1';
 
-// የኢትዮጵያ ቀን አቆጣጠር መስሪያ
 function ethD(){
   try{
     return new Intl.DateTimeFormat('am-ET',{calendar:'ethiopic',year:'numeric',month:'long',day:'numeric'}).format(new Date());
@@ -146,7 +141,6 @@ function ethD(){
 }
 document.getElementById('topDate').textContent=ethD();
 
-// የግብር ማስያ መክፈቻና ማስያ
 function toggleTax(){document.getElementById('taxBox').classList.toggle('hide');}
 function calcTax(){
   let t=document.getElementById('taxType').value,a=parseFloat(document.getElementById('taxAmt').value)||0;
@@ -170,3 +164,5 @@ function sw(t){document.getElementById('sb').classList.toggle('hide',t!=='b');do
 function addB(){
   if(!chk())return;
   let sh=document.getElementById('sh').value.trim()||'ኢትዮ-ስማርት ስቶር',it=document.getElementById('it').value.trim(),pr=parseFloat(document.getElementById('pr').value),pt=document.getElementById('pt').value,cu=document.getElementById('cu').value.trim()||'ደንበኛ';
+  if(!it||isNaN(pr)||pr<=0){alert('እቃ እና ዋጋ ያስገቡ');return;}
+  let paid=(pt==='cash')?pr:0;
