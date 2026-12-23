@@ -136,13 +136,25 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
   </div>
 </div>
 <script>
-const C=['ESS2026','ETHIO99','SMART77'];
-let bd=JSON.parse(localStorage.getItem('eb')||'[]'),gd=JSON.parse(localStorage.getItem('eg')||'[]'),cnt=parseInt(localStorage.getItem('ec')||'0'),pro=localStorage.getItem('ep')==='1';
-
-function ethD(){
-  try{return new Intl.DateTimeFormat('am-ET',{calendar:'ethiopic',year:'numeric',month:'long',day:'numeric'}).format(new Date());}
-  catch(e){return new Date().toLocaleDateString();}
+function genK(p){
+  let s=p.replace(/\D/g,'').slice(-8);
+  if(s.length<8)return '';
+  let n=(parseInt(s)*7 + 1984).toString(36).toUpperCase();
+  return 'ESS-'+n;
 }
+function unl(){
+  let p=document.getElementById('ph').value.trim();
+  let c=document.getElementById('ac').value.trim().toUpperCase();
+  let valid=genK(p);
+  if(valid && c===valid){
+    pro=true;localStorage.setItem('ep','1');
+    document.getElementById('pay').style.display='none';
+    upB();alert('እንኳን ደስ አለዎት! አፑ በስልክ ቁጥርዎ ('+p+') ተከፍቷል!');
+  }else{
+    alert('የተሳሳተ ስልክ ቁጥር ወይም ኮድ ነው! በቴሌግራም @EthioSmartStoreET ይጠይቁ።');
+  }
+}
+
 document.getElementById('topDate').textContent=ethD();
 
 function toggleTax(){document.getElementById('taxBox').classList.toggle('hide');}
