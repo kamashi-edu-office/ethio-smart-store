@@ -254,3 +254,73 @@ upB();renB();renG();
 </script>
 </body>
 </html>
+function addB(){
+  if(!chk())return;
+  let sh=document.getElementById('sh').value.trim()||'ኢትዮ-ስማርት ስቶር',it=document.getElementById('it').value.trim(),pr=parseFloat(document.getElementById('pr').value),pt=document.getElementById('pt').value,cu=document.getElementById('cu').value.trim()||'ደንበኛ';
+  if(!it||isNaN(pr)||pr<=0){alert('እቃ እና ዋጋ ያስገቡ');return;}
+  bd.unshift({id:Date.now(),d:ethD(),sh,it,pr,paid:(pt==='cash')?pr:0,pt,cu});localStorage.setItem('eb',JSON.stringify(bd));
+  cnt++;localStorage.setItem('ec',cnt);upB();
+  document.getElementById('it').value='';document.getElementById('pr').value='';document.getElementById('cu').value='';renB();
+}
+
+function payC(id){
+  let i=bd.findIndex(x=>x.id===id);if(i<0)return;
+  let r=bd[i],ps=r.paid||0,rem=r.pr-ps,inp=prompt('ደንበኛ: '+r.cu+'\nቀሪ ዱቤ: '+rem+' ብር\n\nየተከፈለውን ብር ያስገቡ:',rem);
+  if(inp===null)return;
+  let amt=parseFloat(inp);
+  if(isNaN(amt)||amt<=0||amt>rem){alert('ትክክለኛ የብር መጠን ያስገቡ');return;}
+  r.paid=ps+amt;if(r.paid>=r.pr){r.pt='cash';alert('ዱቤው ሙሉ በሙሉ ተከፍሏል!');}else{alert(amt+' ብር ተቀንሷል። ቀሪ: '+(r.pr-r.paid)+' ብር');}
+  localStorage.setItem('eb',JSON.stringify(bd));renB();
+}
+
+function delB(id){if(confirm('ይህን መዝገብ ማጥፋት ይፈልጋሉ?')){bd=bd.filter(x=>x.id!==id);localStorage.setItem('eb',JSON.stringify(bd));renB();}}
+
+function renB(){
+  let tb=document.getElementById('lb');tb.innerHTML='';let c=0,d=0;
+  bd.forEach(r=>{
+    let p=(r.pt==='cash')?r.pr:(r.paid||0),rem=r.pr-p;c+=p;d+=rem;
+    let st=(rem<=0)?'<b style="color:green">ተከፍሏል</b>':'<b style="color:red">ቀሪ: '+rem+'</b> <button class="gsm nop" onclick="payC('+r.id+')">ቀንስ</button>';
+    tb.innerHTML+='<tr><td><b>'+r.it+'</b><br><small style="color:#555">'+r.cu+'</small></td><td>'+r.pr+'</td><td>'+st+'</td><td class="nop"><button class="bsm" onclick="prB('+r.id+')">ደረሰኝ</button> <button class="dsm" onclick="delB('+r.id+')">🗑️</button></td></tr>';
+  });
+  document.getElementById('sc').textContent=c+' ብር';document.getElementById('sd').textContent=d+' ብር';
+}
+
+function prB(id){
+  let r=bd.find(x=>x.id===id);if(!r)return;
+  let p=(r.pt==='cash')?r.pr:(r.paid||0),rem=r.pr-p;
+  document.getElementById('rt').textContent=r.sh;document.getElementById('rd').textContent='ቀን: '+r.d;
+  document.getElementById('rb').innerHTML='<b>ደንበኛ:</b> '+r.cu+'<br><b>እቃ:</b> '+r.it+'<br><b>ጠቅላላ:</b> '+r.pr+' ብር<br><b>የተከፈለ:</b> '+p+' ብር<br><b>ቀሪ:</b> '+rem+' ብር';
+  document.getElementById('mod').style.display='flex';
+}
+
+function addG(){
+  if(!chk())return;
+  let dt=document.getElementById('dt').value,of=document.getElementById('of').value.trim(),dn=document.getElementById('dn').value.trim()||'001',gd2=document.getElementById('gd').value.trim(),gq=document.getElementById('gq').value.trim(),gp=document.getElementById('gp').value.trim();
+  if(!of||!gd2||!gq){alert('መስሪያ ቤት፣ ዝርዝር እና መጠን ያስገቡ');return;}
+  gd.unshift({id:Date.now(),d:ethD(),dt,of,dn,gd:gd2,gq,gp});localStorage.setItem('eg',JSON.stringify(gd));
+  cnt++;localStorage.setItem('ec',cnt);upB();
+  document.getElementById('dn').value='';document.getElementById('gd').value='';document.getElementById('gq').value='';document.getElementById('gp').value='';renG();
+}
+
+function delG(id){if(confirm('ይህን ሰነድ ማጥፋት ይፈልጋሉ?')){gd=gd.filter(x=>x.id!==id);localStorage.setItem('eg',JSON.stringify(gd));renG();}}
+
+function renG(){
+  let tb=document.getElementById('lg');tb.innerHTML='';
+  gd.forEach(r=>{tb.innerHTML+='<tr><td><b>'+r.dt+'</b></td><td>'+r.of+'</td><td>'+r.gd+'</td><td>'+r.gq+'</td><td class="nop"><button class="bsm" onclick="prG('+r.id+')">አትም</button> <button class="dsm" onclick="delG('+r.id+')">🗑️</button></td></tr>';});
+}
+
+function prG(id){
+  let r=gd.find(x=>x.id===id);if(!r)return;
+  document.getElementById('rt').textContent=r.of;document.getElementById('rd').textContent=r.dt+' | ቁጥር: '+r.dn+' | ቀን: '+r.d;
+  document.getElementById('rb').innerHTML='<b>ዝርዝር:</b> '+r.gd+'<br><b>መጠን:</b> '+r.gq+'<br><b>ተረካቢ:</b> '+(r.gp||'_______');
+  document.getElementById('mod').style.display='flex';
+}
+
+function dlCSV(csv,fn){let b=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;a.click();}
+function expB(){if(!bd.length){alert("መረጃ የለም!");return;}let c="ቀን,ሱቅ,ደንበኛ,እቃ,ጠቅላላ,የተከፈለ,ቀሪ,ሁኔታ\n";bd.forEach(r=>{let p=(r.pt==='cash')?r.pr:(r.paid||0),m=r.pr-p;c+='"'+r.d+'","'+r.sh+'","'+r.cu+'","'+r.it+'",'+r.pr+','+p+','+m+',"'+(m<=0?"ተከፍሏል":"ዱቤ")+'"\n';});dlCSV(c,"Sales.csv");}
+function expG(){if(!gd.length){alert("ሰነድ የለም!");return;}let c="ቀን,ሰነድ,መስሪያ ቤት,ቁጥር,ዝርዝር,መጠን,ተረካቢ\n";gd.forEach(r=>{c+='"'+r.d+'","'+r.dt+'","'+r.of+'","'+r.dn+'","'+r.gd+'","'+r.gq+'","'+r.gp+'"\n';});dlCSV(c,"GovDocs.csv");}
+
+upB();renB();renG();
+</script>
+</body>
+</html>
