@@ -129,19 +129,28 @@ th,td{border:1px solid #ddd;padding:6px;text-align:left}
       👤 <b>ስም፡</b> Yohannis Mosse<br><br>
       <a href="tg://resolve?domain=EthioSmartStoreET" style="display:block;background:#0088cc;color:#fff;text-align:center;padding:8px;border-radius:5px;text-decoration:none;font-weight:bold">📲 ወደ ቴሌግራም ይላኩ (@EthioSmartStoreET)</a>
     </div>
-<input id="ph" type="tel" placeholder="ስልክ ቁጥርዎን ያስገቡ (ለምሳሌ: 0911223344)" style="text-align:center">
-<input id="ac" placeholder="ሚስጥር ኮድ ያስገቡ" style="text-align:center;font-weight:bold">
+    <input id="ph" type="tel" placeholder="ስልክ ቁጥርዎን ያስገቡ (ለምሳሌ: 0911223344)" style="text-align:center">
+    <input id="ac" placeholder="ሚስጥር ኮድ ያስገቡ" style="text-align:center;font-weight:bold">
     <button type="button" class="btn" onclick="unl()">አፑን ክፈት</button>
     <button type="button" class="btn" style="background:#6c757d;margin-top:5px" onclick="document.getElementById('pay').style.display='none'">ተመለስ</button>
   </div>
 </div>
 <script>
+let bd=JSON.parse(localStorage.getItem('eb')||'[]'),gd=JSON.parse(localStorage.getItem('eg')||'[]'),cnt=parseInt(localStorage.getItem('ec')||'0'),pro=localStorage.getItem('ep')==='1';
+
+function ethD(){
+  try{return new Intl.DateTimeFormat('am-ET',{calendar:'ethiopic',year:'numeric',month:'long',day:'numeric'}).format(new Date());}
+  catch(e){return new Date().toLocaleDateString();}
+}
+document.getElementById('topDate').textContent=ethD();
+
 function genK(p){
   let s=p.replace(/\D/g,'').slice(-8);
   if(s.length<8)return '';
   let n=(parseInt(s)*7 + 1984).toString(36).toUpperCase();
   return 'ESS-'+n;
 }
+
 function unl(){
   let p=document.getElementById('ph').value.trim();
   let c=document.getElementById('ac').value.trim().toUpperCase();
@@ -154,8 +163,6 @@ function unl(){
     alert('የተሳሳተ ስልክ ቁጥር ወይም ኮድ ነው! በቴሌግራም @EthioSmartStoreET ይጠይቁ።');
   }
 }
-
-document.getElementById('topDate').textContent=ethD();
 
 function toggleTax(){document.getElementById('taxBox').classList.toggle('hide');}
 function calcTax(){
@@ -170,7 +177,6 @@ function calcTax(){
 function cp(t){navigator.clipboard.writeText(t);alert('ተቀድቷል: '+t);}
 function upB(){let b=document.getElementById('bdg');if(pro){b.textContent='PRO';b.style.background='#28a745';b.style.color='#fff';}else{b.textContent=Math.max(0,5-cnt)+' ነጻ';}}
 function chk(){if(pro)return true;if(cnt>=5){document.getElementById('pay').style.display='flex';return false;}return true;}
-function unl(){let c=document.getElementById('ac').value.trim().toUpperCase();if(C.includes(c)){pro=true;localStorage.setItem('ep','1');document.getElementById('pay').style.display='none';upB();alert('አፑ ተከፍቷል!');}else{alert('የተሳሳተ ኮድ ነው! በቴሌግራም @EthioSmartStoreET ይጠይቁ።');}}
 function sw(t){document.getElementById('sb').classList.toggle('hide',t!=='b');document.getElementById('sg').classList.toggle('hide',t!=='g');document.getElementById('t1').classList.toggle('act',t==='b');document.getElementById('t2').classList.toggle('act',t==='g');}
 
 function addB(){
@@ -248,5 +254,3 @@ upB();renB();renG();
 </script>
 </body>
 </html>
-
-
