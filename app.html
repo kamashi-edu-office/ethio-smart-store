@@ -251,9 +251,6 @@ function expB(){if(!bd.length){alert("የሚወርድ መረጃ የለም!");ret
 function expG(){if(!gd.length){alert("የሚወርድ ሰነድ የለም!");return;}let c="ቀን,ሰነድ,መስሪያ ቤት,ቁጥር,ዝርዝር,መጠን,ተረካቢ\n";gd.forEach(r=>{c+='"'+r.d+'","'+r.dt+'","'+r.of+'","'+r.dn+'","'+r.gd+'","'+r.gq+'","'+r.gp+'"\n';});dlCSV(c,"Ethio_Smart_Store_GovDocs.csv");}
 
 upB();renB();renG();
-</script>
-</body>
-</html>
 function addB(){
   if(!chk())return;
   let sh=document.getElementById('sh').value.trim()||'ኢትዮ-ስማርት ስቶር',it=document.getElementById('it').value.trim(),pr=parseFloat(document.getElementById('pr').value),pt=document.getElementById('pt').value,cu=document.getElementById('cu').value.trim()||'ደንበኛ';
