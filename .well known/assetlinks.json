@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.kamashi_edu_office.twa",
+      "sha256_cert_fingerprints": [
+        "B8:8C:72:89:38:7A:B4:DC:69:94:6B:90:7B:F8:88:52:96:FD:69:31:20:91:E4:D4:71:16:20:D8:79:33:5B:9A"
+      ]
+    }
+  }
+]
